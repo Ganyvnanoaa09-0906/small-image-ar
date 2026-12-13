@@ -1,0 +1,9 @@
+# 仅代码运行所需；融合内核为可选
+torch>=2.0
+numpy
+pillow
+torchvision
+psutil
+
+# 可选：启用 --fused 1 的融合 CPU 内核（否则自动退回普通算子）
+# bitsandbytes-cpu

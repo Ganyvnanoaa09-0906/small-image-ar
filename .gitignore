@@ -1,0 +1,31 @@
+# 权重、数据与训练产物一律不入库
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.npz
+*.npy
+
+# 训练/评估输出
+out/
+data/
+weights/
+ckpt/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.log
+*.jsonl
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 本地缓存
+.hf_home/
+_torchhome/
+.pytest_cache/
