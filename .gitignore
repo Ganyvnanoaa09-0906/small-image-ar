@@ -17,6 +17,9 @@ ckpt/
 *.webp
 *.log
 *.jsonl
+# 文档里的分析图/日志要入库
+!docs/brain32/*.png
+!docs/brain32/*.log
 
 # Python
 __pycache__/

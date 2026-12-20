@@ -1,0 +1,94 @@
+[brain32] 模型 D:\work\_ft32_v4full_v100\ckpt_last.pt ｜ d=512 n_layer=10 n_head=8 n_kv=4 T=1024 vocab=1024 grid=32 mask_mode=causal
+[brain32] loop_cfg: {'loop_start': 4, 'loop_end': 7, 'loop_L': 2, 'loop_L_max': 3, 'step_enc': True, 'cross_res': True}
+[brain32] 验证序列 (64, 1024) ｜ 最后一元熵 H=9.56 bit/token
+[brain32] patch 前后 logits max|Δ| = 1.907e-05（应 ~0）
+[brain32] 一次前向捕获 14 个 attention ｜ 顺序: [(0, 0), (1, 0), (2, 0), (3, 0), (4, 0), (4, 1), (5, 0), (5, 1), (6, 0), (6, 1), (7, 0), (7, 1), (8, 0), (9, 0)]
+[brain32] batch 2/64 done (3s)
+[brain32] batch 4/64 done (6s)
+[brain32] batch 6/64 done (9s)
+[brain32] batch 8/64 done (12s)
+[brain32] batch 10/64 done (15s)
+[brain32] batch 12/64 done (18s)
+[brain32] batch 14/64 done (21s)
+[brain32] batch 16/64 done (24s)
+[brain32] batch 18/64 done (27s)
+[brain32] batch 20/64 done (29s)
+[brain32] batch 22/64 done (32s)
+[brain32] batch 24/64 done (36s)
+[brain32] batch 26/64 done (39s)
+[brain32] batch 28/64 done (44s)
+[brain32] batch 30/64 done (48s)
+[brain32] batch 32/64 done (51s)
+[brain32] batch 34/64 done (54s)
+[brain32] batch 36/64 done (57s)
+[brain32] batch 38/64 done (60s)
+[brain32] batch 40/64 done (63s)
+[brain32] batch 42/64 done (66s)
+[brain32] batch 44/64 done (70s)
+[brain32] batch 46/64 done (73s)
+[brain32] batch 48/64 done (77s)
+[brain32] batch 50/64 done (80s)
+[brain32] batch 52/64 done (84s)
+[brain32] batch 54/64 done (87s)
+[brain32] batch 56/64 done (90s)
+[brain32] batch 58/64 done (92s)
+[brain32] batch 60/64 done (95s)
+[brain32] batch 62/64 done (98s)
+[brain32] batch 64/64 done (101s)
+[brain32] 收集完成 14 个 capture，101s
+
+[brain32] === 每层注意力统计（batch×heads 平均；T=1024, G=32）===
+  block 0 pass 0 ｜ 熵 8.46 bit ｜ top1 份额 0.011 ｜ 左邻 0.008 ｜ 上行 0.005 ｜ 左上 0.005 ｜ 右上 0.005 ｜ 同行前缀 0.007 ｜ 上一行 0.003 ｜ 更早行 0.003 ｜ token0 0.007
+  block 1 pass 0 ｜ 熵 8.52 bit ｜ top1 份额 0.011 ｜ 左邻 0.007 ｜ 上行 0.004 ｜ 左上 0.004 ｜ 右上 0.004 ｜ 同行前缀 0.007 ｜ 上一行 0.004 ｜ 更早行 0.003 ｜ token0 0.005
+  block 2 pass 0 ｜ 熵 8.37 bit ｜ top1 份额 0.012 ｜ 左邻 0.009 ｜ 上行 0.005 ｜ 左上 0.005 ｜ 右上 0.006 ｜ 同行前缀 0.009 ｜ 上一行 0.005 ｜ 更早行 0.002 ｜ token0 0.005
+  block 3 pass 0 ｜ 熵 7.78 bit ｜ top1 份额 0.038 ｜ 左邻 0.020 ｜ 上行 0.014 ｜ 左上 0.013 ｜ 右上 0.014 ｜ 同行前缀 0.012 ｜ 上一行 0.006 ｜ 更早行 0.002 ｜ token0 0.008
+  block 4 pass 0 ｜ 熵 6.95 bit ｜ top1 份额 0.067 ｜ 左邻 0.038 ｜ 上行 0.033 ｜ 左上 0.024 ｜ 右上 0.031 ｜ 同行前缀 0.016 ｜ 上一行 0.008 ｜ 更早行 0.002 ｜ token0 0.010
+  block 4 pass 1 ｜ 熵 6.51 bit ｜ top1 份额 0.092 ｜ 左邻 0.051 ｜ 上行 0.040 ｜ 左上 0.030 ｜ 右上 0.038 ｜ 同行前缀 0.020 ｜ 上一行 0.009 ｜ 更早行 0.002 ｜ token0 0.010
+  block 5 pass 0 ｜ 熵 2.98 bit ｜ top1 份额 0.308 ｜ 左邻 0.248 ｜ 上行 0.140 ｜ 左上 0.076 ｜ 右上 0.023 ｜ 同行前缀 0.042 ｜ 上一行 0.008 ｜ 更早行 0.001 ｜ token0 0.002
+  block 5 pass 1 ｜ 熵 3.04 bit ｜ top1 份额 0.290 ｜ 左邻 0.259 ｜ 上行 0.143 ｜ 左上 0.079 ｜ 右上 0.018 ｜ 同行前缀 0.041 ｜ 上一行 0.008 ｜ 更早行 0.001 ｜ token0 0.002
+  block 6 pass 0 ｜ 熵 3.73 bit ｜ top1 份额 0.222 ｜ 左邻 0.056 ｜ 上行 0.116 ｜ 左上 0.016 ｜ 右上 0.200 ｜ 同行前缀 0.009 ｜ 上一行 0.016 ｜ 更早行 0.001 ｜ token0 0.002
+  block 6 pass 1 ｜ 熵 3.89 bit ｜ top1 份额 0.239 ｜ 左邻 0.067 ｜ 上行 0.131 ｜ 左上 0.019 ｜ 右上 0.221 ｜ 同行前缀 0.011 ｜ 上一行 0.017 ｜ 更早行 0.001 ｜ token0 0.003
+  block 7 pass 0 ｜ 熵 4.43 bit ｜ top1 份额 0.195 ｜ 左邻 0.052 ｜ 上行 0.100 ｜ 左上 0.023 ｜ 右上 0.188 ｜ 同行前缀 0.013 ｜ 上一行 0.018 ｜ 更早行 0.001 ｜ token0 0.004
+  block 7 pass 1 ｜ 熵 4.82 bit ｜ top1 份额 0.183 ｜ 左邻 0.049 ｜ 上行 0.084 ｜ 左上 0.022 ｜ 右上 0.178 ｜ 同行前缀 0.014 ｜ 上一行 0.018 ｜ 更早行 0.001 ｜ token0 0.004
+  block 8 pass 0 ｜ 熵 6.95 bit ｜ top1 份额 0.096 ｜ 左邻 0.030 ｜ 上行 0.028 ｜ 左上 0.015 ｜ 右上 0.089 ｜ 同行前缀 0.012 ｜ 上一行 0.009 ｜ 更早行 0.002 ｜ token0 0.005
+  block 9 pass 0 ｜ 熵 6.81 bit ｜ top1 份额 0.081 ｜ 左邻 0.034 ｜ 上行 0.037 ｜ 左上 0.018 ｜ 右上 0.061 ｜ 同行前缀 0.013 ｜ 上一行 0.009 ｜ 更早行 0.002 ｜ token0 0.006
+[brain32] 末层 query 33 (r1,c1) 关注: ['33(r1,c1):0.125', '2(r0,c2):0.120', '32(r1,c0):0.105', '3(r0,c3):0.096', '0(r0,c0):0.084']
+[brain32] 末层 query 64 (r2,c0) 关注: ['64(r2,c0):0.129', '33(r1,c1):0.101', '32(r1,c0):0.093', '34(r1,c2):0.069', '0(r0,c0):0.054']
+[brain32] 末层 query 100 (r3,c4) 关注: ['69(r2,c5):0.077', '100(r3,c4):0.074', '70(r2,c6):0.055', '68(r2,c4):0.039', '99(r3,c3):0.037']
+[brain32] 末层 query 543 (r16,c31) 关注: ['512(r16,c0):0.090', '480(r15,c0):0.048', '513(r16,c1):0.043', '448(r14,c0):0.034', '514(r16,c2):0.028']
+[brain32] 末层 query 1023 (r31,c31) 关注: ['992(r31,c0):0.125', '960(r30,c0):0.054', '993(r31,c1):0.049', '994(r31,c2):0.026', '928(r29,c0):0.026']
+
+[brain32] === 逐位置：预测下一 token 的熵 / 命中 / CE ===
+  行 0（pos 0..31）｜ 熵 6.49 bit ｜ top1 18.0% ｜ CE 4.541 nats
+  行 1（pos 32..63）｜ 熵 5.62 bit ｜ top1 21.6% ｜ CE 3.928 nats
+  行 2（pos 64..95）｜ 熵 5.56 bit ｜ top1 21.6% ｜ CE 3.861 nats
+  行 3（pos 96..127）｜ 熵 5.64 bit ｜ top1 21.3% ｜ CE 3.892 nats
+  行 4（pos 128..159）｜ 熵 5.77 bit ｜ top1 18.4% ｜ CE 3.986 nats
+  行 5（pos 160..191）｜ 熵 5.85 bit ｜ top1 19.6% ｜ CE 4.102 nats
+  行 6（pos 192..223）｜ 熵 5.93 bit ｜ top1 19.1% ｜ CE 4.157 nats
+  行 7（pos 224..255）｜ 熵 5.94 bit ｜ top1 19.5% ｜ CE 4.099 nats
+  行 8（pos 256..287）｜ 熵 5.94 bit ｜ top1 17.7% ｜ CE 4.177 nats
+  行 9（pos 288..319）｜ 熵 6.10 bit ｜ top1 16.9% ｜ CE 4.286 nats
+  行 10（pos 320..351）｜ 熵 6.20 bit ｜ top1 15.9% ｜ CE 4.322 nats
+  行 11（pos 352..383）｜ 熵 6.27 bit ｜ top1 15.5% ｜ CE 4.420 nats
+  行 12（pos 384..415）｜ 熵 6.35 bit ｜ top1 15.8% ｜ CE 4.385 nats
+  行 13（pos 416..447）｜ 熵 6.31 bit ｜ top1 16.0% ｜ CE 4.380 nats
+  行 14（pos 448..479）｜ 熵 6.27 bit ｜ top1 14.8% ｜ CE 4.374 nats
+  行 15（pos 480..511）｜ 熵 6.35 bit ｜ top1 13.6% ｜ CE 4.464 nats
+  行 16（pos 512..543）｜ 熵 6.38 bit ｜ top1 14.7% ｜ CE 4.466 nats
+  行 17（pos 544..575）｜ 熵 6.34 bit ｜ top1 14.1% ｜ CE 4.461 nats
+  行 18（pos 576..607）｜ 熵 6.27 bit ｜ top1 14.8% ｜ CE 4.388 nats
+  行 19（pos 608..639）｜ 熵 6.28 bit ｜ top1 13.9% ｜ CE 4.409 nats
+  行 20（pos 640..671）｜ 熵 6.26 bit ｜ top1 14.2% ｜ CE 4.363 nats
+  行 21（pos 672..703）｜ 熵 6.20 bit ｜ top1 15.0% ｜ CE 4.295 nats
+  行 22（pos 704..735）｜ 熵 6.12 bit ｜ top1 14.0% ｜ CE 4.331 nats
+  行 23（pos 736..767）｜ 熵 6.10 bit ｜ top1 14.4% ｜ CE 4.330 nats
+  行 24（pos 768..799）｜ 熵 6.17 bit ｜ top1 15.4% ｜ CE 4.367 nats
+  行 25（pos 800..831）｜ 熵 6.10 bit ｜ top1 15.7% ｜ CE 4.207 nats
+  行 26（pos 832..863）｜ 熵 6.01 bit ｜ top1 14.7% ｜ CE 4.198 nats
+  行 27（pos 864..895）｜ 熵 5.91 bit ｜ top1 16.1% ｜ CE 4.090 nats
+  行 28（pos 896..927）｜ 熵 5.85 bit ｜ top1 15.9% ｜ CE 4.085 nats
+  行 29（pos 928..959）｜ 熵 5.73 bit ｜ top1 17.9% ｜ CE 3.957 nats
+  行 30（pos 960..991）｜ 熵 5.62 bit ｜ top1 15.7% ｜ CE 3.988 nats
+  总平均 ｜ 熵 6.04 bit ｜ top1 16.6% ｜ CE 4.218 nats
+[brain32] saved D:\work\_brain32_attn.png / D:\work\_brain32_conf.png / D:\work\_brain32_probe.json  (111s)

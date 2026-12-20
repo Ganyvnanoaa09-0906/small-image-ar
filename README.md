@@ -69,6 +69,10 @@ python tools/eval_full.py --ckpt out/ar/ckpt_last.pt --vq out/vqvae/ckpt_last.pt
 6. 贪婪解码出整块纯色、高温出噪声——两者同时出现说明模型只学到边际统计，不是采样参数的问题。
 7. `from_pretrained` 式加载别人的 VQ 后再 k-means 量化基本无效，要训专用 VQ。
 
+## 分析笔记
+
+- [`docs/brain32/`](docs/brain32/README.md) — 32×32 AR（d512×10 / T=1024 / causal）的「大脑透视」：每层平均注意力热图（14 个 capture，含 loop 两遍）+ 逐位置熵 / top-1 命中曲线 + 统计 JSON + 探针脚本。看点：前 3 层近均匀 → **block5 最尖（熵 2.98 bit，盯左邻+上行）** → block6/7 改看「右上」→ 末层发散；**每行行首 c0 是末层锚点**。
+
 ## 状态
 
 研究代码，未在公开数据集上验证。默认配置 32×32 网格（1024 token）、条件注入支持 `add` / `adaln` / `cross` 三种模式。
