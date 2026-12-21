@@ -69,6 +69,25 @@ python tools/eval_full.py --ckpt out/ar/ckpt_last.pt --vq out/vqvae/ckpt_last.pt
 6. 贪婪解码出整块纯色、高温出噪声——两者同时出现说明模型只学到边际统计，不是采样参数的问题。
 7. `from_pretrained` 式加载别人的 VQ 后再 k-means 量化基本无效，要训专用 VQ。
 
+## 权重 v0.1（发布）
+
+详见 [MODEL_CARD.md](MODEL_CARD.md)。权重不在 git 仓库里，在 GitHub Release **v0.1** 的 assets：
+
+- `small-image-ar_v0.1_d512x10_k1024.pt` — AR 模型（30.5M，d512×10，vocab 1024，T=1024，**VAL CE 4.18937**）
+- `vqvae_V32_k1024.pt` — VQ-VAE 分词器/解码器（k1024，32×32 → 256×256）
+- `v0.1_sample_seed11.png` — 官方样品图
+
+```bash
+python tools/sample_ar.py --ckpt weights/small-image-ar_v0.1_d512x10_k1024.pt \
+    --vq weights/vqvae_V32_k1024.pt --out out/sample.png --n 16 --seed 11
+```
+
+官方样品（seed 11 / T 0.95 / top-k 100）：
+
+![v0.1](docs/v0.1_sample_seed11.png)
+
+⚠️ 诚实提示：它目前只会画「风景感」的油画色团，**画不出可辨认的人脸/人形**。
+
 ## 分析笔记
 
 - [`docs/brain32/`](docs/brain32/README.md) — 32×32 AR（d512×10 / T=1024 / causal）的「大脑透视」：每层平均注意力热图（14 个 capture，含 loop 两遍）+ 逐位置熵 / top-1 命中曲线 + 统计 JSON + 探针脚本。看点：前 3 层近均匀 → **block5 最尖（熵 2.98 bit，盯左邻+上行）** → block6/7 改看「右上」→ 末层发散；**每行行首 c0 是末层锚点**。
