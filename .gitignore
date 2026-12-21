@@ -21,6 +21,7 @@ ckpt/
 !docs/brain32/*.png
 !docs/brain32/*.log
 !docs/v0.1_sample_seed11.png
+!docs/flow64/*.png
 
 # Python
 __pycache__/
