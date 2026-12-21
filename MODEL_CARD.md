@@ -64,3 +64,27 @@ python tools/sample_ar.py \
 ## 许可
 
 MIT，见 [LICENSE](LICENSE)。
+
+---
+
+## Flow Matching 64×64（flow64 探路 · v0.2-flow64）
+
+> 2026-12-21 晚：AR / GAN 之后换的第三条路。**第一次在从零生成里看到「人形构图」**。
+
+- **范式**：像素空间 Rectified Flow（flow matching）——x_t = (1−t)x₀ + t·x₁（x₀~N(0,1)，x₁=真实图），UNet 预测速度 v = x₁ − x₀；采样用 Euler 32 步从噪声积分到数据。
+- **模型**：小 UNet，**6.56M 参数**（Conv ResBlock + GroupNorm + SiLU + 时间正弦嵌入；下采样 64→32→16→8、上采样回去；通道 64/128/192/256）。
+- **数据**：v4full 的随机 30,000 张，编成 64×64 像素图（由 `tokens_32_v4full_k1024` 经 VQ 解码回 256×256 再 area 下采样；非原始 jpeg）。
+- **训练**：bs 64，Adam lr 2e-4（cosine→1e-5，warmup 200），EMA 0.999；计划 20k 步，**本 ckpt = step 5000（EMA 权重）**；MSE 1.40 → ~0.17。
+- **进展**：step 2000 五彩纹理 → **4000 开始出现站姿人形轮廓** → 6000 人形+衣着+背景构图。
+
+| step 6000 样品（EMA） | step 4000 | step 2000 |
+|---|---|---|
+| ![6k](docs/flow64/samples_006000.png) | ![4k](docs/flow64/samples_004000.png) | ![2k](docs/flow64/samples_002000.png) |
+
+- **用法**：
+  ```bash
+  python flow64/sample_flow64.py --ckpt weights/small-image-flow64_v0.2_step5000.pt \
+      --out out/flow64.png --n 64 --steps 32 --seed 12345
+  ```
+- **诚实说明**：这是早期快照（5k / 20k 步）；64×64 分辨率；输出是**印象派厚涂风的人物构图**，五官糊、**没有可辨认的脸/身份**——不是任何真人的肖像，也别当真人图用。训练脚本：`flow64/train_flow64.py`。训练仍在继续，后续 ckpt 可能另发。
+
