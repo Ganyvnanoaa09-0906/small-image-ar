@@ -20,6 +20,7 @@ ckpt/
 # 文档里的分析图/日志要入库
 !docs/brain32/*.png
 !docs/brain32/*.log
+!docs/v0.1_sample_seed11.png
 
 # Python
 __pycache__/
