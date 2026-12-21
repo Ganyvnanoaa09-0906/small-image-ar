@@ -69,16 +69,16 @@ python tools/eval_full.py --ckpt out/ar/ckpt_last.pt --vq out/vqvae/ckpt_last.pt
 6. 贪婪解码出整块纯色、高温出噪声——两者同时出现说明模型只学到边际统计，不是采样参数的问题。
 7. `from_pretrained` 式加载别人的 VQ 后再 k-means 量化基本无效，要训专用 VQ。
 
-## Flow Matching 64×64 探路（v0.2-flow64）
+## Flow Matching 64×64（v0.3 最终）
 
-继 AR（v0.1）之后的新路线：**像素空间 rectified flow + 6.56M 小 UNet**，64×64，30k 张 VQ 解码图。**4k 步起首见人形构图**。
+继 AR（v0.1）之后的新路线：**像素空间 rectified flow + 6.56M 小 UNet**，64×64，30k 张 VQ 解码图。**4k 步起首见人形构图**；20k 步完成（MSE 1.40 → ~0.17，单卡 36 分钟）。
 
-![flow64](docs/flow64/samples_006000.png)
+![flow64](docs/flow64/samples_020000.png)
 
-- 权重：Release **v0.2-flow64** asset `small-image-flow64_v0.2_step5000.pt`（step 5000 EMA，52.6MB）
-- 采样：`python flow64/sample_flow64.py --ckpt weights/small-image-flow64_v0.2_step5000.pt --out out/flow64.png --n 64`
+- 权重：Release **v0.3-flow64-final** — `small-image-flow64_v0.3_step20000.pt`（最终 20k，EMA，52.6MB）、`small-image-flow64_v0.3_step10000.pt`；旧 `v0.2-flow64` = step 5000 快照
+- 采样：`python flow64/sample_flow64.py --ckpt weights/small-image-flow64_v0.3_step20000.pt --out out/flow64.png --n 64`
 - 训练：`python flow64/train_flow64.py --data gan_data_64.npy --steps 20000 --bs 64 --out runs/flow64`
-- 详见 [MODEL_CARD.md](MODEL_CARD.md) 的 Flow Matching 64×64 一节
+- 进展 & 开颅（CLIP 分数、感受野、去噪轨迹）：见 [MODEL_CARD.md](MODEL_CARD.md) 的 Flow Matching 64×64 一节
 
 ## 权重 v0.1（发布）
 
