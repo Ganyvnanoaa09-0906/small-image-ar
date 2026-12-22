@@ -80,6 +80,17 @@ python tools/eval_full.py --ckpt out/ar/ckpt_last.pt --vq out/vqvae/ckpt_last.pt
 - 训练：`python flow64/train_flow64.py --data gan_data_64.npy --steps 20000 --bs 64 --out runs/flow64`
 - 进展 & 开颅（CLIP 分数、感受野、去噪轨迹）：见 [MODEL_CARD.md](MODEL_CARD.md) 的 Flow Matching 64×64 一节
 
+## Flow Matching 128×128（v0.4）
+
+flow64 的升分辨率版：同 rectified flow 配方，UNet 加深一级（**16.83M 参数**，128×128，30k 张，20k 步 / 2.06h，MSE 1.49 → ~0.10）。**4k 步起人形，10k/20k 更清楚——仍是厚涂人物画、脸糊**。
+
+![flow128](docs/flow128/samples_020000.png)
+
+- 权重：Release **v0.4-flow128** — `small-image-flow128_v0.4_step20000.pt`（EMA，134.7MB）
+- 采样：`python flow128/sample_flow128.py --ckpt weights/small-image-flow128_v0.4_step20000.pt --out out/flow128.png --n 64`
+- 训练：`python flow128/train_flow128.py --data gan_data_128.npy --size 128 --steps 20000 --bs 64 --out runs/flow128`
+- CLIP person-score：20k **+0.0227**（flow64 20k +0.0185；真图 64×64 +0.0306）；样张见 docs/flow128/
+
 ## 权重 v0.1（发布）
 
 详见 [MODEL_CARD.md](MODEL_CARD.md)。权重不在 git 仓库里，在 GitHub Release **v0.1** 的 assets：

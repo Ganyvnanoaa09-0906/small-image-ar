@@ -93,3 +93,22 @@ MIT，见 [LICENSE](LICENSE)。
       --out out/flow64.png --n 64 --steps 32 --seed 12345
   ```
 - **诚实说明**：64×64 分辨率；20k 步最终形态仍是**印象派厚涂风的人物构图**——能看出人形/衣着/构图，但五官糊、**没有可辨认的脸/身份**，不是任何真人的肖像，别当真人图用。训练脚本：`flow64/train_flow64.py`。128×128 版本在训（另发）。
+
+## Flow Matching 128×128（flow128 · v0.4）
+
+> flow64 的升分辨率版：同样的 rectified flow 配方，UNet 加深一级。
+
+- **模型**：泛化 UNet 128×128，**16.83M 参数**（`UNet(size=128, c0=64, mult=(1,2,3,4,6))`，通道 64/128/192/256/384；ResBlock = GroupNorm(8)+SiLU+Conv3×3 + 时间嵌入 Linear）。
+- **数据**：`gan_data_128.npy`（30,000 张：v4full 的 VQ-256 解码 → area 下采样 128）；bs 64，lr 2e-4 cosine→1e-5，warmup 200，EMA 0.999，20k 步。
+- **训练**：MTT S4000 单卡，~2.65 步/秒，**20000 步 7418.7s（2.06h）**；MSE 1.49 → ~0.09–0.10。
+- **进展**：2k 纹理 → **4k 起人形** → 10k 更清楚 → 20k 最终。**仍是厚涂/印象派**：能看出人、衣着、发型轮廓；五官是色块，**没有可辨认的脸/身份**。
+- **量化（CLIP ViT-B/32 person-score，7 人 vs 8 景物 prompts，64 张/档）**：4k −0.0017 → 8k +0.0151 → 10k +0.0148（max .0456）→ **20k +0.0227（max .0517）**；对照：flow64 20k +0.0185；真图 64×64 +0.0306；真图 256 +0.0421。
+- **权重（Release v0.4-flow128）**：`small-image-flow128_v0.4_step20000.pt`（EMA，134.7MB，含 model+ema 两份 state_dict）。
+- **用法**：
+  ```bash
+  python flow128/sample_flow128.py --ckpt weights/small-image-flow128_v0.4_step20000.pt \
+      --out out/flow128.png --n 64 --steps 32 --seed 12345
+  ```
+- **训练**：`python flow128/train_flow128.py --data gan_data_128.npy --size 128 --steps 20000 --bs 64 --out runs/flow128`
+- **样张**：docs/flow128/samples_{002000,004000,006000,008000,010000,012000,020000}.png
+- **诚实说明**：128×128 分辨率；厚涂风人物构图；没有可辨认的脸/身份；不是任何真人肖像，别当真人图用。
